@@ -1,0 +1,6 @@
+.test/
+*.png
+!docs/icon.png
+atlas.json
+build.py
+test.py
