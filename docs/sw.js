@@ -1,4 +1,4 @@
-const cacheName='capital-trails-v1'
+const cacheName='capital-trails-v2'
 self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','app.js','map.js','states.js','icon.png','manifest.json'])))
 self.onfetch=e=>{
  if(e.request.url.startsWith(self.registration.scope))

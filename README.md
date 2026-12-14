@@ -7,3 +7,4 @@ A static, offline-capable state geography quiz. Serve docs/ over localhost or HT
 Answer history stays in local storage. Progress counts quiz attempts by local calendar day. The study guide alone does not count as practice.
 
 Map paths derived from [us-atlas](https://github.com/topojson/us-atlas), US Census Bureau boundaries in Albers USA projection. Alaska and Hawaii are insets.
+Choose 12 questions or 1-15 minutes and a daily session goal. Timers pause outside Quiz and when the document is hidden. Switching quiz settings starts a fresh round. A completed timed round needs at least one answer. Daily totals include both regions. Mastery uses correct streaks capped at three per fact, scaled to 1,000 across the selected region. Historical answers without session metadata still count toward mastery and accuracy.

@@ -34,10 +34,28 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px 3px
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:18px 0}
 .days div{text-align:center;padding:10px 0;border-radius:10px;background:#eee}.days .done{background:#c7edce}
 @media(max-width:700px){main{margin:12px auto}header{font-size:17px;padding:7px 4%;gap:4px}nav button,select{font-size:14px;padding:11px 8px}.grid button{font-size:16px;min-height:55px}article{font-size:14px}.row{margin:10px 0}.map{min-height:210px}}
+
+.days button{padding:8px 0;font-size:14px;border-radius:9px}
+.days .partial{background:#ffe6aa}
+.days [aria-pressed=true]{outline:2px solid #103c39}
+.tabs{display:flex;gap:4px;margin:18px 0}
+.tabs button{flex:1;padding:12px 2px;font-size:15px}
+.tabs .active{background:#103c39;color:white}
+.heat{border-collapse:separate;border-spacing:3px;font-size:clamp(12px,2vw,16px)}
+.heat td{text-align:center;border-radius:7px;width:21%;padding:8px 0}
+.ring{width:90px;height:90px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#20856f var(--score),#e3eee9 0)}
+.ring b{background:white;border-radius:50%;padding:14px 0;text-align:center;width:66px;font-size:20px;line-height:38px}
+.bars{display:flex;align-items:end;gap:2px;height:50px;background:#f5f7f5}
+.bars i{flex:1;max-width:14px;border-radius:2px}
+summary{cursor:pointer;padding:12px 0}
+#clock{font-variant-numeric:tabular-nums}
 </style>
 <header><img src=icon.png alt="">Capital Trails<nav><button onclick="show(0)">Quiz</button><button onclick="show(1)">Study</button><button onclick="show(2)">Progress</button></nav></header>
 <main><div class=row><select aria-label="Region" onchange="changeRegion(+this.value)"><option value=16>South · 16 states</option><option value=50>All 50 states</option></select>
-<select id=mode aria-label="Practice type" onchange="restart()"><option value=3>Mixed practice</option><option value=2>Capitals</option><option value=1>Map → State</option><option value=0>Postal abbreviations</option></select></div>
+<select id=mode aria-label="Practice type" onchange="restart()"><option value=3>Mixed practice</option><option value=2>Capitals</option><option value=1>Map → State</option><option value=0>Postal abbreviations</option></select>
+<select id="duration" aria-label="Session length" onchange="restart()">
+<option value="0">12 questions</option>
+<option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></div>
 <div id=view></div><p id=warning></p></main>
 <script src=states.js></script><script src=map.js></script><script src=app.js></script></html>
 
