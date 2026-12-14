@@ -4,3 +4,4 @@
 atlas.json
 build.py
 test.py
+!docs/companions.png

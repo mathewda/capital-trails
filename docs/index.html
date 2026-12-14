@@ -49,13 +49,33 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px 3px
 .bars i{flex:1;max-width:14px;border-radius:2px}
 summary{cursor:pointer;padding:12px 0}
 #clock{font-variant-numeric:tabular-nums}
+
+#picker{color:inherit;border:0;border-radius:24px;width:min(94vw,510px);padding:clamp(16px,4vw,32px);max-height:94dvh}
+#picker::backdrop{background:#082c2bd9}
+#picker input[name=nickname]{display:block;width:100%;border:1px solid #86a59b;border-radius:12px;padding:12px;font:inherit;margin:6px 0 16px}
+#picker p{font-size:14px;margin-bottom:0}
+#picker .row{margin-bottom:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.animals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.animals label{position:relative;text-align:center;font-size:clamp(11px,2.7vw,14px);font-weight:600;cursor:pointer;border-radius:15px;padding:6px 0}
+.animals input{position:absolute;opacity:0}
+.portrait{display:block;border-radius:50%;background:url(companions.png) 0 0 / 300% 300%;width:40px;aspect-ratio:1;flex-shrink:0}
+.animals .portrait{margin:0 auto 5px;width:min(21vw,11vh,94px)}
+.animals input:checked+.portrait{outline:4px solid #137963}
+.animals input:focus-visible+.portrait{box-shadow:0 0 0 7px #ffba53}
+.animals label:has(:checked){background:#d9f6e8}
+#badge,#people button{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px}
+#badge{background:#225450;border:none;font-size:15px}
+#badge span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#people button{width:100%;margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:700px){#badge{margin-left:auto}nav{order:3;width:100%;justify-content:center}}
 </style>
-<header><img src=icon.png alt="">Capital Trails<nav><button onclick="show(0)">Quiz</button><button onclick="show(1)">Study</button><button onclick="show(2)">Progress</button></nav></header>
+<header><img src=icon.png alt="">Capital Trails<nav><button onclick="show(0)">Quiz</button><button onclick="show(1)">Study</button><button onclick="show(2)">Progress</button></nav><button id=badge aria-label="Manage profiles"></button></header><dialog id=picker></dialog>
 <main><div class=row><select aria-label="Region" onchange="changeRegion(+this.value)"><option value=16>South · 16 states</option><option value=50>All 50 states</option></select>
 <select id=mode aria-label="Practice type" onchange="restart()"><option value=3>Mixed practice</option><option value=2>Capitals</option><option value=1>Map → State</option><option value=0>Postal abbreviations</option></select>
 <select id="duration" aria-label="Session length" onchange="restart()">
 <option value="0">12 questions</option>
 <option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></div>
 <div id=view></div><p id=warning></p></main>
-<script src=states.js></script><script src=map.js></script><script src=app.js></script></html>
+<script src=states.js></script><script src=map.js></script><script src=profiles.js></script><script src=app.js></script></html>
 

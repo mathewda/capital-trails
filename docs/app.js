@@ -1,6 +1,6 @@
 let size=16, page=0, round=[], current, choices, picked, log=[]
 function warn(){warning.textContent='Storage unavailable. Progress will last only until you close this page.'}
-try{log=JSON.parse(localStorage.trails||'[]')}catch{warn()}
+
 function day(offset=0){
  const d=new Date()
  d.setDate(d.getDate()+offset)
@@ -86,21 +86,15 @@ function review(entries){
  }).join('')
 }
 let session, limit=0, active=0, since=null, asked=0, goal=1, tab=0
-try{
- duration.value=localStorage.trailLength||'0'
- goal=Number(localStorage.trailGoal)||1
-}catch{warn()}
 function save(writeLog=true){
- try{
-  if(writeLog)localStorage.trails=JSON.stringify(log)
-  localStorage.trailLength=duration.value
-  localStorage.trailGoal=goal
- }catch{warn()}
+ if(writeLog)write(learner.id+'trails',JSON.stringify(log))
+ write(learner.id+'trailLength',duration.value)
+ write(learner.id+'trailGoal',goal)
 }
 function elapsed(){return active+(since===null?0:performance.now()-since)}
 function syncClock(){active=elapsed();since=null}
 function resumeClock(){
- if(page===0 && current && !document.hidden && since===null)since=performance.now()
+ if(page===0 && current && !picker.open && !document.hidden && since===null)since=performance.now()
 }
 document.addEventListener('visibilitychange',()=>{syncClock();resumeClock();tick()})
 function restart(n=0){
@@ -222,6 +216,6 @@ function show(n){
  quiz()
  tick()
 }
-restart()
+setupProfiles()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
 function changeRegion(count){size=count;restart(page)}
